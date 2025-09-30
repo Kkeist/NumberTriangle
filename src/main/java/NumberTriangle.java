@@ -1,4 +1,6 @@
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -122,7 +124,10 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
+        // define any variables that you want to use to store things
+        String[] lineList;
+        List<List<NumberTriangle>> triangles = new ArrayList<>();
+        int lineNumber = 0;
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
@@ -134,10 +139,31 @@ public class NumberTriangle {
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
 
-            // TODO process the line
+            // process the line
+            triangles.add(new ArrayList<>());
 
+            lineList=line.split(" ");
+            for(int i=0;i<lineList.length;i++){
+                NumberTriangle numTri =new NumberTriangle(Integer.parseInt(lineList[i]));
+
+                if (lineNumber>=1){
+                    if (i==0){
+                        triangles.get(lineNumber-1).get(0).setLeft(numTri);
+                    } else if (i==lineList.length-1){
+                        triangles.get(lineNumber-1).get(lineList.length-2).setRight(numTri);
+                    } else{
+                        triangles.get(lineNumber-1).get(i-1).setRight(numTri);
+                        triangles.get(lineNumber-1).get(i).setLeft(numTri);
+                    }
+                }
+                triangles.get(lineNumber).add(numTri);
+            }
+
+            lineNumber++;
             //read the next line
             line = br.readLine();
+
+            top = triangles.get(0).get(0);
         }
         br.close();
         return top;
